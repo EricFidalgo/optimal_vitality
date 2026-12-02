@@ -100,6 +100,28 @@
       "image": "assets/images/photos/team/kaylyn.jpg"
     },
     {
+      "name": "Erica Valdes",
+      "role": "Marketing",
+      "bio": "Leading marketing, brand strategy, patient education, and community outreach at OVI Wellness, connecting people with clear information about their care options.",
+      "bioFull": [
+        "Erica Valdes leads marketing strategy and brand communications at OVI Wellness, connecting individuals with our medical team and services.",
+        "With deep expertise in healthcare brand storytelling, digital growth, patient education, and community partnerships, Erica crafts authentic campaigns that explain our services. She is committed to making health topics clear and accessible to our patients.",
+        "Working in close collaboration with our clinical and operations leadership, Erica ensures that the OVI Wellness mission — delivering individualized, doctor-led care — resonates across Florida and beyond."
+      ],
+      "philosophy": "Empowering people to take control of their health begins with education, clarity, and trust. Our mission is to share clear information about personalized wellness so people can make informed decisions.",
+      "philosophyTitle": "Philosophy of Growth",
+      "expertiseTitle": "Areas of Focus",
+      "expertise": [
+        "Brand Strategy & Growth",
+        "Patient Education & Outreach",
+        "Digital Marketing & Media",
+        "Community Partnerships",
+        "Healthcare Communications",
+        "Patient Journey & Experience"
+      ],
+      "image": "assets/images/photos/team/erica.jpg"
+    },
+    {
       "name": "Virgil Valdes",
       "role": "Founder & Principal",
       "bio": "Founder & Principal of Optimal Vitality Institute, LLC, focused on improving healthcare systems and operations to build strong foundations for clinicians and elevate patient care.",

@@ -100,6 +100,28 @@
       "image": "assets/images/photos/team/kaylyn.jpg"
     },
     {
+      "name": "Erica Valdes",
+      "role": "Marketing",
+      "bio": "Lidera el marketing, la estrategia de marca, la divulgación y la comunicación en OVI Wellness, conectando a las personas con información clara sobre sus opciones de atención.",
+      "bioFull": [
+        "Erica Valdes lidera la estrategia de marketing y la comunicación de marca en OVI Wellness, conectando a las personas con nuestro equipo médico y nuestros servicios.",
+        "Con amplia experiencia en narrativa de marca en el sector salud, crecimiento digital, educación al paciente y alianzas comunitarias, Erica diseña campañas auténticas que explican nuestros servicios. Su objetivo es hacer que los temas de salud sean claros y accesibles.",
+        "Trabajando en estrecha colaboración con el liderazgo clínico y operativo, Erica asegura que la misión de OVI Wellness —brindar atención individualizada y guiada por médicos— llegue a pacientes en toda Florida y más allá."
+      ],
+      "philosophy": "Empoderar a las personas para que tomen el control de su salud comienza con la educación, la claridad y la confianza. Nuestra misión es compartir información clara sobre el bienestar personalizado para que las personas tomen decisiones informadas.",
+      "philosophyTitle": "Filosofía de Marca",
+      "expertiseTitle": "Áreas de Enfoque",
+      "expertise": [
+        "Estrategia y Crecimiento de Marca",
+        "Educación y Divulgación al Paciente",
+        "Marketing Digital y Medios",
+        "Alianzas Comunitarias",
+        "Comunicación en Salud",
+        "Experiencia del Paciente"
+      ],
+      "image": "assets/images/photos/team/erica.jpg"
+    },
+    {
       "name": "Virgil Valdes",
       "role": "Fundador y Principal",
       "bio": "Fundador y Director Principal de Optimal Vitality Institute, LLC, enfocado en mejorar los sistemas de atención médica y la gestión clínica para fortalecer a los profesionales médicos y elevar la atención al paciente.",
