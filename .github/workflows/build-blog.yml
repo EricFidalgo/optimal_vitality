@@ -15,6 +15,9 @@ on:
       - "assets/js/i18n/en/services.json"
       - "assets/js/i18n/en/pages/home.json"
       - "assets/js/i18n/en/team.json"
+      - "assets/js/i18n/en/global.json"
+      - "assets/js/i18n/en/locations.json"
+      - "scripts/build-clinic-schema.js"
   workflow_dispatch:
 
 permissions:
@@ -43,6 +46,9 @@ jobs:
 
       - name: Sync page titles and descriptions
         run: node scripts/sync-seo.js
+
+      - name: Write clinic structured data into the pages
+        run: node scripts/build-clinic-schema.js
 
       - name: Commit generated files
         run: |

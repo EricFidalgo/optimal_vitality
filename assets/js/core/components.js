@@ -591,17 +591,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if (!isHome && !isTeam && !isService) return;
 
     const graph = [];
+    // The clinic itself is written into the page HTML at build time (scripts/build-clinic-schema.js) so crawlers
+    // that do not run JavaScript see the real phone number. When that block is there, do not repeat it here.
+    const hasStaticClinic = !!document.getElementById("ovi-clinic-schema");
     if (isHome || isTeam) {
       const clinic = clinicEntity(data);
       const doctors = physicianEntities(data);
       if (doctors.length) clinic.employee = doctors.map((d) => ({ "@id": d["@id"] }));
-      graph.push(clinic, ...doctors);
+      graph.push(...(hasStaticClinic ? [] : [clinic]), ...doctors);
     }
     if (isService && isCanonicalPage()) {
       const svc = (data.services || []).find((s) => s.id === OVI_SERVICE_ID);
       if (svc) {
         const clinic = clinicEntity(data);
-        graph.push(clinic, ...servicePageNodes(svc, clinic));
+        graph.push(...(hasStaticClinic ? [] : [clinic]), ...servicePageNodes(svc, clinic));
       }
       const faq = faqSchema((svc && svc.faqs) || data.faqs);
       if (faq) graph.push(faq);
