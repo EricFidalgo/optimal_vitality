@@ -88,7 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                                                 <i class="fas fa-clock"></i> <span>${window.OVI_I18N?.currentLang === "es" ? "Horario de Atención" : "Hours of Operation"}</span>
                                             </div>
                                             <div class="text-white fw-bold" style="font-size: 0.95rem; letter-spacing: 0.5px;">
-                                                ${window.OVI_I18N?.currentLang === "es" ? "Lunes – Jueves" : "Monday – Thursday"}: 9:00 AM – 7:00 PM
+                                                ${window.OVI_I18N?.currentLang === "es" ? "Lunes – Jueves" : "Monday – Thursday"}: 10:00 AM – 5:00 PM
                                             </div>
                                             <div class="text-white-50 small mt-1" style="font-size: 0.8rem;">
                                                 ${window.OVI_I18N?.currentLang === "es" ? "Viernes – Domingo: Cerrado" : "Friday – Sunday: Closed"}
@@ -331,8 +331,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
-          opens: "09:00",
-          closes: "19:00",
+          opens: "10:00",
+          closes: "17:00",
         },
         priceRange: "$$",
         medicalSpecialty: "Endocrinology",
@@ -363,7 +363,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     return (el.textContent || "").replace(/\s+/g, " ").trim();
   }
 
-  // "Monday - Thursday" + "9:00 AM - 7:00 PM" (English or Spanish) -> OpeningHoursSpecification
+  // "Monday - Thursday" + "10:00 AM - 5:00 PM" (English or Spanish) -> OpeningHoursSpecification
   function openingHoursFrom(hours) {
     const DAYS = [
       ["Monday", "lunes"], ["Tuesday", "martes"], ["Wednesday", "miercoles"], ["Thursday", "jueves"],

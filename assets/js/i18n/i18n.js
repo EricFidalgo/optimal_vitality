@@ -241,7 +241,7 @@
   async function loadLocaleData() {
     try {
       const [globalRes, servicesRes, teamRes, locationsRes, blogRes, componentsRes, homePageRes, legalPageRes, notFoundPageRes] = await Promise.all([
-        fetch(basePath + "global.json?v=1.4").catch(() => null),
+        fetch(basePath + "global.json?v=1.5").catch(() => null),
         fetch(basePath + "services.json?v=2.5").catch(() => null),
         fetch(basePath + "team.json?v=1.3").catch(() => null),
         fetch(basePath + "locations.json?v=1.2").catch(() => null),

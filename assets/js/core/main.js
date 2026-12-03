@@ -502,7 +502,7 @@ function initMain() {
                                         <i class="fas fa-clock"></i> <span>${hoursTitle}</span>
                                     </div>
                                     <div class="text-white fw-bold" style="font-size: 0.95rem; letter-spacing: 0.5px;">
-                                        ${hoursDays}: 9:00 AM – 7:00 PM
+                                        ${hoursDays}: 10:00 AM – 5:00 PM
                                     </div>
                                     <div class="text-white-50 small mt-1" style="font-size: 0.8rem;">
                                         ${hoursClosed}
