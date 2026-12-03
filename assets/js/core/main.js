@@ -1007,9 +1007,9 @@ function initMain() {
 
             if (locationHours && hoursData) {
                 locationHours.innerHTML = hoursData.map(h => 
-                    `<div class="d-flex justify-content-between gap-4" style="max-width: 280px; font-size: 0.95rem;">
-                        <span class="text-white fw-semibold">${h.days}:</span>
-                        <span class="text-white fw-semibold">${h.time}</span>
+                    `<div class="d-flex flex-wrap mb-1" style="column-gap: 8px; font-size: 0.95rem;">
+                        <span class="text-white fw-semibold text-nowrap">${h.days}:</span>
+                        <span class="text-white fw-semibold text-nowrap">${h.time}</span>
                     </div>`
                 ).join('');
             }
