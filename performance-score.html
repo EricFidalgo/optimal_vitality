@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OVI Performance Score | OVI Wellness</title>
+    <title>The Energy Drain Quiz | OVI Wellness</title>
     <!-- Unlisted page: not in the navigation or sitemap, and search engines are told not to index it. -->
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
@@ -20,6 +20,7 @@
         .review { background: var(--gold); color: var(--dark); text-align: center; font-size: .8rem; font-weight: 600; padding: 6px 12px; }
         header { text-align: center; padding: 24px 16px 8px; }
         header img { height: 54px; width: auto; }
+        .page-title { text-align: center; color: var(--gold); font-size: 1.6rem; font-weight: 700; line-height: 1.3; margin: 0 0 18px; }
         main { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
         .card { background: var(--panel); border: 1px solid rgba(230,195,129,.25); border-radius: 18px; padding: 28px 22px; }
         h1 { font-size: 1.5rem; margin: 0 0 12px; line-height: 1.35; }
@@ -51,7 +52,9 @@
 <body>
     <div class="review" id="review-banner">Draft for client review. This page is unlisted and does not collect any information yet.</div>
     <header><img src="assets/images/icons/logo.svg" alt="OVI Wellness"></header>
-    <main><div class="card" id="app"><noscript>Please turn on JavaScript to take the assessment.</noscript></div></main>
+    <main>
+        <p class="page-title">The Energy Drain Quiz</p>
+        <div class="card" id="app"><noscript>Please turn on JavaScript to take the assessment.</noscript></div></main>
     <footer>
         <p>This assessment is for educational purposes only and is not a diagnosis. Treatment is only recommended after evaluation by a licensed provider. Results vary.</p>
         <p>Optimal Vitality Institute, LLC d/b/a OVI Wellness &middot; <a href="legal#privacy" target="_blank" rel="noopener">Privacy</a> &middot; <a href="legal#hipaa" target="_blank" rel="noopener">HIPAA Notice</a></p>
@@ -138,9 +141,9 @@
     answers = {};
     step = 0;
     show([
-      el("h1", { text: "What's holding back your energy, body and performance?" }),
-      el("p", { text: "Take the 2-minute OVI Performance Score and get a doctor-designed next step." }),
-      el("button", { class: "btn full", type: "button", text: "Start the assessment", onclick: function () { question(); } })
+      el("h1", { text: "What's draining your energy?" }),
+      el("p", { text: "20 quick questions, about 2 minutes. See what could be slowing you down and get a doctor-designed next step." }),
+      el("button", { class: "btn full", type: "button", text: "Start the quiz", onclick: function () { question(); } })
     ]);
   }
 
@@ -215,7 +218,7 @@
   function handoff() {
     var r = result();
     var children = [
-      el("h2", { text: "Your Performance Score is ready. Where should we send your results and next steps?" })
+      el("h2", { text: "Your Energy Drain Score is ready. Where should we send your results and next steps?" })
     ];
     if (JOTFORM_URL) {
       var origin = new URL(JOTFORM_URL).origin;
@@ -251,7 +254,7 @@
     if (extras.length) recs.push(el("div", { class: "rec" }, extras.map(function (t) { return el("p", { text: t }); })));
 
     show([
-      el("p", { class: "muted", text: "Your OVI Performance Score (higher means more frequent symptoms)" }),
+      el("p", { class: "muted", text: "Your Energy Drain Score (higher means more frequent symptoms)" }),
       el("div", { class: "score", text: r.score + " / 30" }),
       el("div", { class: "band", text: r.band.name }),
       el("h2", { text: r.band.msg })
