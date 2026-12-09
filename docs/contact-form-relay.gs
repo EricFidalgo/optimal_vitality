@@ -12,8 +12,10 @@
  *     Use sam@mackmediagroup.com while testing, then change the value to info@oviwellness.com.
  *     No code change is needed to switch.
  *     Optional lead copy: add the property COPY_TO (for example leadsmackmediagroup@gmail.com).
- *     That address gets a separate, shorter email with only name, email, phone and where they heard
- *     about us. To change what it sees, add COPY_FIELDS, a comma list of: name,email,phone,interest,source,note.
+ *     That address gets a separate, shorter email with name, email, phone, where they heard about us and
+ *     the marketing details (first page, referrer, UTM tags, click IDs), but never the interest or note.
+ *     To change what it sees, add COPY_FIELDS, a comma list of:
+ *     name,email,phone,interest,source,note,page,landing,referrer,utm,clickids.
  *     Leave COPY_TO out, or empty, for no copy.
  *     Optional spam check: add RECAPTCHA_SECRET (the secret key of a reCAPTCHA v3 pair from
  *     google.com/recaptcha/admin) and put the matching site key in contact.html. Requests with a low
@@ -32,7 +34,12 @@
  * that email is acceptable (for example, a Google Workspace BAA and encrypted delivery).
  */
 
-var MAX = { name: 120, email: 160, phone: 40, interest: 120, source: 120, note: 600 };
+var MAX = {
+  name: 120, email: 160, phone: 40, interest: 120, source: 120, note: 600,
+  page: 900, landing: 900, referrer: 500,
+  utm_source: 150, utm_medium: 150, utm_campaign: 200, utm_term: 200, utm_content: 200,
+  gclid: 250, msclkid: 250, fbclid: 250
+};
 
 function doPost(e) {
   try {
@@ -75,9 +82,8 @@ function doPost(e) {
       "Heard about us: " + (f.source || "(not given)"),
       "Note or preferred times: " + (f.note || "(none)"),
       "",
-      "Sent: " + new Date().toString(),
-      "Page: " + clean(data.page, 200)
-    ];
+      "Sent: " + new Date().toString()
+    ].concat(attribution(f));
 
     var mail = {
       to: recipient,
@@ -94,12 +100,13 @@ function doPost(e) {
     var props = PropertiesService.getScriptProperties();
     var copyTo = (props.getProperty("COPY_TO") || "").trim();
     if (copyTo) {
-      var wanted = (props.getProperty("COPY_FIELDS") || "name,email,phone,source").split(",");
+      var wanted = (props.getProperty("COPY_FIELDS") || "name,email,phone,source,landing,referrer,utm,clickids").split(",");
       var labels = { name: "Name", email: "Email", phone: "Phone", interest: "Primary interest", source: "Heard about us", note: "Note or preferred times" };
       var copyLines = ["New consultation request (lead copy)", ""];
       wanted.forEach(function (k) {
         k = k.trim();
         if (labels[k]) copyLines.push(labels[k] + ": " + (f[k] || "(not given)"));
+        else if (k === "page" || k === "landing" || k === "referrer" || k === "utm" || k === "clickids") copyLines = copyLines.concat(attribution(f, k));
       });
       copyLines.push("", "Sent: " + new Date().toString());
       try {
@@ -120,6 +127,24 @@ function doPost(e) {
 function authorize() {
   UrlFetchApp.fetch("https://www.google.com/recaptcha/api/siteverify", { method: "post", muteHttpExceptions: true });
   MailApp.getRemainingDailyQuota();
+}
+
+// Where the request came from. With no group given it returns every line that has a value.
+function attribution(f, only) {
+  var out = [];
+  function add(group, label, value) { if (value && (!only || only === group)) out.push(label + ": " + value); }
+  add("page", "Contact page address", f.page);
+  add("landing", "First page this visit", f.landing);
+  add("referrer", "Referred by", f.referrer);
+  add("utm", "UTM source", f.utm_source);
+  add("utm", "UTM medium", f.utm_medium);
+  add("utm", "UTM campaign", f.utm_campaign);
+  add("utm", "UTM term", f.utm_term);
+  add("utm", "UTM content", f.utm_content);
+  add("clickids", "Google click ID", f.gclid);
+  add("clickids", "Microsoft click ID", f.msclkid);
+  add("clickids", "Facebook click ID", f.fbclid);
+  return out.length && !only ? [""].concat(out) : out;
 }
 
 function clean(value, max) {

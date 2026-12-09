@@ -186,7 +186,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/i18n/i18n.js?v=2.12"></script>
-    <script src="assets/js/core/components.js?v=2.3"></script>
+    <script src="assets/js/core/components.js?v=2.4"></script>
     <script src="assets/js/core/component-loader.js"></script>
     <script src="assets/js/core/main.js?v=1.9"></script>
     <script>
@@ -204,6 +204,16 @@
         var status = document.getElementById("form-status");
         var button = form.querySelector('button[type="submit"]');
         var buttonText = button.textContent;
+
+        // First page of this visit (remembered by components.js) and the referring site.
+        var landing = { url: location.href, referrer: document.referrer || "" };
+        try { landing = JSON.parse(sessionStorage.getItem("ovi_landing")) || landing; } catch (e) { /* use the fallback */ }
+        function queryTag(name) {
+            var here = new URLSearchParams(location.search).get(name);
+            if (here) return here;
+            var query = (landing.url.split("#")[0].split("?")[1]) || "";
+            return new URLSearchParams(query).get(name) || "";
+        }
         var opened = Date.now();
 
         function say(message) {
@@ -257,6 +267,10 @@
                         name: form.name.value, email: form.email.value, phone: form.phone.value,
                         interest: form.interest.value, source: form.source.value, note: form.note.value,
                         website: form.website.value, elapsed: Math.round((Date.now() - opened) / 1000), page: location.href,
+                        landing: landing.url, referrer: landing.referrer || document.referrer || "",
+                        utm_source: queryTag("utm_source"), utm_medium: queryTag("utm_medium"), utm_campaign: queryTag("utm_campaign"),
+                        utm_term: queryTag("utm_term"), utm_content: queryTag("utm_content"),
+                        gclid: queryTag("gclid"), msclkid: queryTag("msclkid"), fbclid: queryTag("fbclid"),
                         recaptcha: token
                     };
                     // text/plain keeps this a simple request, which Google's script endpoint accepts from a web page
@@ -267,7 +281,8 @@
                     if (!res.ok) throw new Error(res.error || "failed");
                     window.location.href = THANK_YOU_PAGE;
                 })
-                .catch(function () {
+                .catch(function (err) {
+                    if (window.console) console.error("Contact form:", err);
                     reset();
                     say("We couldn't send your request. Please try again, or call us at (727) 476-8966.");
                 });

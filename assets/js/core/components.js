@@ -1088,6 +1088,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.body.appendChild(script);
   }
 
+  // The first page of this visit, with its address parameters (campaign tags, click IDs) and the referring site,
+  // kept for the contact form. Session storage only: it is cleared when the tab closes and nothing is sent anywhere.
+  (function rememberLanding() {
+    try {
+      if (!sessionStorage.getItem("ovi_landing")) {
+        sessionStorage.setItem("ovi_landing", JSON.stringify({ url: location.href, referrer: document.referrer || "" }));
+      }
+    } catch (e) {
+      /* storage can be blocked; the form then falls back to the contact page's own address */
+    }
+  })();
+
   function initComponents() {
     if (_componentsRendered) return;
     _componentsRendered = true;
