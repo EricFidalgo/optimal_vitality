@@ -366,7 +366,7 @@
                 </button>
               </div>
               <div class="col-sm-5">
-                <a href="/contact" class="btn btn-primary cta-btn btn-sm rounded-pill w-100 fw-semibold py-2 d-flex align-items-center justify-content-center">
+                <a href="#consultation" class="btn btn-primary cta-btn btn-sm rounded-pill w-100 fw-semibold py-2 d-flex align-items-center justify-content-center">
                   ${bookLabel}
                 </a>
               </div>
@@ -452,7 +452,7 @@
                   </div>
                   <div class="d-flex gap-2">
                     <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">${isEs ? "Cerrar" : "Close"}</button>
-                    <a href="/contact" class="btn btn-primary cta-btn btn-sm rounded-pill px-4" data-bs-dismiss="modal">${isEs ? "Reservar Consulta" : "Book Consultation"}</a>
+                    <a href="#consultation" class="btn btn-primary cta-btn btn-sm rounded-pill px-4" data-bs-dismiss="modal">${isEs ? "Reservar Consulta" : "Book Consultation"}</a>
                   </div>
                 </div>
               </div>
@@ -514,7 +514,7 @@
                 <p>${g.closing.body}</p>
                 <p class="fw-bold mb-1">${g.closing.ready}</p>
                 <p>${g.closing.explore}</p>
-                <a href="/contact" class="btn btn-primary cta-btn rounded-pill px-4" data-bs-dismiss="modal">${g.closing.cta}</a>
+                <a href="#consultation" class="btn btn-primary cta-btn rounded-pill px-4" data-bs-dismiss="modal">${g.closing.cta}</a>
               </section>
               <p class="labs-guide-disclaimer">${g.disclaimer}</p>
             </div>
@@ -836,7 +836,7 @@
                     <i class="fas fa-users text-primary me-2"></i>${protocol.social}
                 </div>
                 <div class="quiz-result-actions">
-                    <a href="/contact" class="btn cta-btn">${isEs ? 'Obtener Mi Protocolo Personalizado' : 'Get My Custom Protocol'}</a>
+                    <a href="#consultation" class="btn cta-btn">${isEs ? 'Obtener Mi Protocolo Personalizado' : 'Get My Custom Protocol'}</a>
                     <button class="quiz-restart" id="quiz-restart-btn">${isEs ? 'Volver a Empezar' : 'Start Over'}</button>
                 </div>
             </div>

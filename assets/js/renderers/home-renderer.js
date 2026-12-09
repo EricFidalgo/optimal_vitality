@@ -122,7 +122,7 @@
                 '<p class="' + descColor + ' mb-4 text-center" style="font-size:0.95rem;line-height:1.5;">' + plan.description + '</p>' +
                 '<ul class="list-unstyled d-flex flex-column gap-3 mb-4">' + features + '</ul>' +
               '</div>' +
-              '<div class="pt-3"><a href="/contact" class="' + meta.btnClass + '" style="font-size:0.85rem;letter-spacing:0.8px;">' + plan.cta + '</a></div>' +
+              '<div class="pt-3"><a href="#consultation" class="' + meta.btnClass + '" style="font-size:0.85rem;letter-spacing:0.8px;">' + plan.cta + '</a></div>' +
             '</div>' +
           '</div>'
         );
@@ -163,7 +163,7 @@
               '<div class="accordion-body px-4 pt-1 pb-4">' +
                 '<p class="' + descColor + ' small mb-3" style="line-height:1.5;">' + plan.description + '</p>' +
                 '<ul class="list-unstyled d-flex flex-column gap-2 mb-4">' + features + '</ul>' +
-                '<a href="/contact" class="' + meta.mobileBtnClass + '" style="font-size:0.8rem;letter-spacing:0.8px;">' + plan.cta + '</a>' +
+                '<a href="#consultation" class="' + meta.mobileBtnClass + '" style="font-size:0.8rem;letter-spacing:0.8px;">' + plan.cta + '</a>' +
               '</div>' +
             '</div>' +
           '</div>'
