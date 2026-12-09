@@ -547,7 +547,7 @@ function initMain() {
                     <div class="mobile-nav-main w-100 d-flex flex-column flex-grow-1" style="transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); height: 100%; overflow-y: auto;">
                         <div class="p-0 m-0 w-100 mt-3">${mainLinks}</div>
                         <div class="mt-auto pb-4 pt-3 w-100">
-                            <a href="#consultation" class="btn cta-btn w-100">${ctaText}</a>
+                            <a href="/contact" class="btn cta-btn w-100">${ctaText}</a>
                         </div>
                     </div>
                     ${subPanels}

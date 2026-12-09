@@ -62,7 +62,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     <div class="collapse navbar-collapse d-none d-lg-flex align-items-center" id="navbarNav">
                         <ul class="navbar-nav ms-auto align-items-center" id="main-navbar-links"></ul>
                         ${window.OVI_I18N ? window.OVI_I18N.renderDropdown("ms-lg-3 me-lg-2") : ""}
-                        <a href="#consultation" class="btn cta-btn ms-lg-2">Book Your Consultation</a>
+                        <a href="/contact" class="btn cta-btn ms-lg-2">Book Your Consultation</a>
                     </div>
 
                     <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Toggle Navigation">
@@ -98,7 +98,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                                         <div class="w-100 mb-3"><a class="d-block p-2 text-decoration-none text-white fw-bold text-center" style="font-size: 1.3rem; letter-spacing: 1px;" href="https://www.carecredit.com/apply/?_gl=1*hpf3u3*_ga*MjcxMzY2MjgwLjE3OTIwMjYyMTQ.*_ga_SHD5X90J3V*czE3OTIwMjYyMTQkbzEkZzEkdDE3OTIwMjcyOTIkajU1JGwwJGgw" target="_blank" rel="noopener noreferrer">Care Credit</a></div>
                                     </div>
                                     <div class="mt-auto pb-4 pt-3 w-100">
-                                        <a href="#consultation" class="btn cta-btn w-100">${window.OVI_I18N?.currentLang === "es" ? "Reservar Consulta" : "Book Your Consultation"}</a>
+                                        <a href="/contact" class="btn cta-btn w-100">${window.OVI_I18N?.currentLang === "es" ? "Reservar Consulta" : "Book Your Consultation"}</a>
                                     </div>
                                 </div>
                             </div>
@@ -170,7 +170,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                         <div class="col-lg-4 align-self-center mb-5 mb-lg-0 text-center text-lg-start">
                             <h2 class="mb-4 text-white">${readyTitle}</h2>
                             <p class="mb-4 text-white-50 mx-auto mx-lg-0" style="max-width: 500px;">${readyDesc}</p>
-                            <a href="#consultation" class="btn cta-btn btn-lg mt-2">${ctaBtnText}</a>
+                            <a href="/contact" class="btn cta-btn btn-lg mt-2">${ctaBtnText}</a>
                         </div>
                         <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
                             <div class="bg-dark bg-opacity-25 p-4 rounded border border-secondary text-start mx-auto shadow-sm h-100" style="max-width: 400px;">
@@ -237,7 +237,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </footer>
 
             <div id="mobile-sticky-cta" class="d-lg-none position-fixed bottom-0 start-0 w-100 p-3" style="z-index: 1040; pointer-events: none;">
-                <a href="#consultation" class="btn cta-btn w-100 py-3 shadow-lg fs-6 fw-bold text-uppercase d-flex align-items-center justify-content-center" style="border-radius: 50px; pointer-events: auto; letter-spacing: 1px;">
+                <a href="/contact" class="btn cta-btn w-100 py-3 shadow-lg fs-6 fw-bold text-uppercase d-flex align-items-center justify-content-center" style="border-radius: 50px; pointer-events: auto; letter-spacing: 1px;">
                     <i class="fas fa-calendar-check me-2"></i>
                 </a>
             </div>
@@ -893,16 +893,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     const bootstrapModal = new bootstrap.Modal(modalElement);
 
-    // Intercept clicks to any #consultation button and open external booking link
-    const BOOKING_URL =
-      "https://www.optimantra.com/optimus/patient/patientaccess/prospects?pid=a2poUjdvMUpIY0I1S3ZSY2ZUaFRjZz09";
-    document.addEventListener("click", function (e) {
-      const targetLink = e.target.closest('a[href="#consultation"]');
-      if (targetLink) {
-        e.preventDefault();
-        window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
-      }
-    });
 
     const form = document.getElementById("consultationForm");
     const steps = form.querySelectorAll(".modal-step");
