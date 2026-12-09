@@ -4745,3 +4745,27 @@ body.modal-open,
 .hero .provider-line { font-size: 1rem; opacity: 0.9; }
 .hero .provider-line:empty { display: none; }
 .hero .provider-line a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phone button in the header (desktop beside the booking button, mobile beside the menu button) */
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--primary-color);
+  border-radius: 50%;
+  color: var(--primary-color);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.header-phone:hover,
+.header-phone:focus-visible {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+}
+@media (max-width: 991.98px) {
+  .header-phone { width: 38px; height: 38px; }
+}

@@ -984,6 +984,10 @@ function initMain() {
         // --- Clinic Location (Homepage only) ---
         const locationAddress = document.getElementById('location-address');
         const locationHours = document.getElementById('location-hours');
+        // 7274768966 or (727) 476-8966 -> 727-476-8966, for tap-to-call links
+        const dashedPhone = (value) =>
+          String(value || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").replace(/^(\d{3})(\d{3})(\d{4})$/, "$1-$2-$3");
+
         const locationContact = document.getElementById('location-contact');
         const getDirectionsBtn = document.getElementById('get-directions-btn');
         const googleMapIframe = document.getElementById('google-map-iframe');
@@ -1017,7 +1021,7 @@ function initMain() {
             if (locationContact) {
                 const phone = contactData.phone || '';
                 const email = contactData.email || '';
-                locationContact.innerHTML = `Phone: <a href="tel:${phone.replace(/\D/g, '')}" class="text-white text-decoration-none hover-gold fw-semibold">${phone}</a><br>Email: <a href="mailto:${email}" class="text-white text-decoration-none hover-gold fw-semibold">${email}</a>`;
+                locationContact.innerHTML = `Phone: <a href="tel:${dashedPhone(phone)}" class="text-white text-decoration-none hover-gold fw-semibold">${phone}</a><br>Email: <a href="mailto:${email}" class="text-white text-decoration-none hover-gold fw-semibold">${email}</a>`;
             }
 
             if (getDirectionsBtn) {

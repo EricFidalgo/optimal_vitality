@@ -20,6 +20,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   // -------------------------------------------------------------------------
   // NAVBAR
   // -------------------------------------------------------------------------
+  // 7274768966 or (727) 476-8966 -> 727-476-8966, for tap-to-call links
+  const dashedPhone = (value) =>
+    String(value || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").replace(/^(\d{3})(\d{3})(\d{4})$/, "$1-$2-$3");
+
   function renderNavbar() {
     const root = document.getElementById("navbar-root");
     if (!root) return;
@@ -62,12 +66,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     <div class="collapse navbar-collapse d-none d-lg-flex align-items-center" id="navbarNav">
                         <ul class="navbar-nav ms-auto align-items-center" id="main-navbar-links"></ul>
                         ${window.OVI_I18N ? window.OVI_I18N.renderDropdown("ms-lg-3 me-lg-2") : ""}
+                        <a href="tel:727-476-8966" class="header-phone ms-lg-2" aria-label="${window.OVI_I18N?.currentLang === "es" ? "Llámenos" : "Call us"}"><i class="fas fa-phone-alt" aria-hidden="true"></i></a>
                         <a href="/contact" class="btn cta-btn ms-lg-2">Book Your Consultation</a>
                     </div>
 
-                    <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Toggle Navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
+                    <div class="d-flex align-items-center gap-2 d-lg-none">
+                        <a href="tel:727-476-8966" class="header-phone" aria-label="${window.OVI_I18N?.currentLang === "es" ? "Llámenos" : "Call us"}"><i class="fas fa-phone-alt" aria-hidden="true"></i></a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Toggle Navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                    </div>
 
                     <div class="offcanvas offcanvas-end d-lg-none" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
                         <div class="offcanvas-header border-bottom border-secondary bg-transparent">
@@ -187,7 +195,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                                     </a>
                                 </p>
                                 <p class="mb-3">
-                                    <a href="tel:${c.phone.replace(/\D/g, "")}" class="footer-text-soft text-decoration-none">
+                                    <a href="tel:${dashedPhone(c.phone)}" class="footer-text-soft text-decoration-none">
                                         <i class="fas fa-phone-alt text-primary me-3 w-15px text-center"></i> ${c.phone}
                                     </a>
                                 </p>
@@ -689,7 +697,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     document.querySelectorAll('[data-global-contact="phone"]').forEach((el) => {
       el.innerHTML = `<i class="fas fa-phone-alt me-2"></i> ${c.phone}`;
-      if (el.tagName === "A") el.href = "tel:" + c.phone.replace(/\D/g, "");
+      if (el.tagName === "A") el.href = "tel:" + dashedPhone(c.phone);
     });
 
     const isEs = window.OVI_I18N?.currentLang === "es";
