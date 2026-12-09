@@ -318,6 +318,7 @@
         // Normalize so "/blog", "/blog/" and "/blog.html" all resolve to "blog"
         const page = path.replace(/\.html$/, "").replace(/\/+$/, "").split("/").pop() || "index";
         let title, desc;
+        if (page === "contact" || page === "thank-you") return; // keeps the title and description written in the page
         if (path.includes("/services/")) {
            return; // Service renderer handles its own SEO dynamically
         } else if (page === "blog" || page === "article" || path.includes("/blog/")) {
