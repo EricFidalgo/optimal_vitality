@@ -7,6 +7,9 @@
     <!-- Unlisted page: not in the navigation or sitemap, and search engines are told not to index it. -->
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://oviwellness.com/performance-score">
+    <!-- Google Tag Manager | Mack Media Group -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N75755JZ');</script>
+    <!-- End Google Tag Manager -->
     <meta name="referrer" content="no-referrer">
     <link rel="icon" href="assets/images/icons/icon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -55,6 +58,7 @@
     </style>
 </head>
 <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N75755JZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header><img id="logo" src="assets/images/icons/logo.svg" alt="OVI Wellness"></header>
     <main>
         <p class="page-title">The Energy Drain Quiz</p>
@@ -68,7 +72,14 @@
 (function () {
   "use strict";
 
-  var BOOKING_URL = "https://www.optimantra.com/optimus/patient/patientaccess/prospects?pid=a2poUjdvMUpIY0I1S3ZSY2ZUaFRjZz09";
+  var BOOKING_URL = "https://www.optimantra.com/optimus/patient/patientaccess/prospects?pid=a2poUjdvMUpIY0I1S3ZSY2ZUaFRjZz09&utm_source=quiz&utm_medium=website&utm_campaign=energy_drain";
+  // Analytics events go to Google Tag Manager. They carry the step number and result band only, never answers or scores.
+  var QUIZ = "energy_drain";
+  function track(name, extra) {
+    var e = { event: name, quiz_name: QUIZ };
+    for (var k in (extra || {})) e[k] = extra[k];
+    (window.dataLayer = window.dataLayer || []).push(e);
+  }
 
   var FREQ = ["Never", "Sometimes", "Often", "Almost always"];
   function scored(id, text, when) { return { id: id, text: text, opts: FREQ, base: 0, when: when }; }
@@ -144,7 +155,7 @@
     show([
       el("h1", { text: "What's draining your energy?" }),
       el("p", { text: "20 quick questions, about 2 minutes. See what could be slowing you down and get a doctor-designed next step." }),
-      el("button", { class: "btn full", type: "button", text: "Start the quiz", onclick: function () { question(); } })
+      el("button", { class: "btn full", type: "button", text: "Start the quiz", onclick: function () { track("quiz_start"); question(); } })
     ]);
   }
 
@@ -159,6 +170,7 @@
   function question() {
     var list = visible();
     var q = list[step];
+    track("quiz_progress", { quiz_step: step + 1, quiz_steps_total: list.length });
     var bar = el("div", { class: "progress" }, [el("span", {})]);
     bar.firstChild.style.width = Math.round((step / list.length) * 100) + "%";
     var opts = el("div", { class: "opts" }, q.opts.map(function (label, i) {
@@ -219,6 +231,7 @@
   function handoff() { results(result()); }
 
   function results(r) {
+    track("quiz_complete", { quiz_result: r.band.code });
     var recs = [el("div", { class: "rec" }, [el("strong", { text: "Your recommended next step" }), el("p", { text: r.route.text })])];
     var extras = [];
     if (r.flags.indexOf("mold") > -1) extras.push("Because you noted possible mold exposure, ask about the MycoToxin urine panel ($399).");
@@ -229,7 +242,7 @@
     var include = el("input", { type: "checkbox", id: "include-numbers" });
     var share = el("div", { class: "share" }, [
       el("p", {}, [include, el("label", { for: "include-numbers", text: " Include my score" })]),
-      el("button", { type: "button", class: "btn ghost full", text: "Share my result", onclick: function () { shareCard(r, include.checked); } })
+      el("button", { type: "button", class: "btn ghost full", text: "Share my result", onclick: function () { track("quiz_share_click"); shareCard(r, include.checked); } })
     ]);
 
     show([
@@ -238,7 +251,7 @@
       el("div", { class: "band", text: r.band.name }),
       el("h2", { text: r.band.msg })
     ].concat(recs, [
-      el("a", { class: "btn full cta", href: BOOKING_URL, target: "_blank", rel: "noopener noreferrer", text: "Talk to a doctor about your score" }),
+      el("a", { class: "btn full cta", href: BOOKING_URL, target: "_blank", rel: "noopener noreferrer", text: "Talk to a doctor about your score", onclick: function () { track("quiz_cta_click", { quiz_result: r.band.code }); } }),
       el("p", { class: "muted", text: "CareCredit financing is available." }),
       share,
       el("button", { type: "button", class: "link", text: "Start over", onclick: intro })
