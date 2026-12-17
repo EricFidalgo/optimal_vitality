@@ -54,7 +54,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     const mobileItems = nav
       .map((item) =>
         item.dropdown
-          ? `<li><a href="/#therapies">${item.label}</a></li>`
+          ? `<li class="m-has-sub"><button type="button" class="m-sub-toggle" aria-expanded="false" aria-controls="m-sub">${item.label}<svg class="chev" width="11" height="7" viewBox="0 0 11 7" aria-hidden="true" focusable="false"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="m-sub" id="m-sub" hidden>${item.dropdown.map((s) => `<li><a href="${prefix}services/${s.href}">${s.label}</a></li>`).join("")}</ul></li>`
           : `<li><a href="${resolve(item.href)}"${ext(item.href)}>${item.label}</a></li>`,
       )
       .join("");
@@ -67,7 +67,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       const l = document.createElement("link");
       l.id = "header-v3-css";
       l.rel = "stylesheet";
-      l.href = prefix + "assets/css/header-v3.css?v=1.0";
+      l.href = prefix + "assets/css/header-v3.css?v=1.1";
       document.head.appendChild(l);
     }
 
@@ -121,7 +121,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if (window.OVI_initHeader) start();
     else {
       const sc = document.createElement("script");
-      sc.src = prefix + "assets/js/core/header-v3.js?v=1.0";
+      sc.src = prefix + "assets/js/core/header-v3.js?v=1.1";
       sc.onload = start;
       document.body.appendChild(sc);
     }

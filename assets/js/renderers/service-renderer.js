@@ -49,6 +49,8 @@
     }
 
     // --- Hero ---
+    const heroV3 = document.querySelector(".hero-v3");
+    if (heroV3 && typeof OVI_SERVICE_ID !== "undefined") heroV3.dataset.service = OVI_SERVICE_ID;
     setSlot("heroBadge", s.heroBadge);
     setSlot("heroHeadline", s.heroHeadline);
     setSlot("heroTitle", s.heroTitle);

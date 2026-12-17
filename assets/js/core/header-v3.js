@@ -64,5 +64,15 @@
     });
   });
 
+
+    // Mobile menu: "Treatments" expands to the service pages
+    $$(".m-sub-toggle", header).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var sub = document.getElementById(btn.getAttribute("aria-controls"));
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (sub) { if (open) sub.removeAttribute("hidden"); else sub.setAttribute("hidden", ""); }
+      });
+    });
   };
 })();
