@@ -28,94 +28,103 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     const root = document.getElementById("navbar-root");
     if (!root) return;
 
-    const c = window.clinicData?.contact;
+    const nav = window.clinicData?.navigation || [];
+    const isEs = window.OVI_I18N?.currentLang === "es";
+    const isHome = document.body.classList.contains("home-v3");
+    const bookLabel = isEs ? "Reservar Consulta" : "Book Your Consultation";
+    const homeLabel = isEs ? "Inicio" : "Home";
+    const resolve = (href) => {
+      if (!href) return "#";
+      if (/^(https?:|mailto:|tel:|#|\/)/.test(href)) return href;
+      return prefix + href;
+    };
+    const ext = (href) => (/^https?:/.test(href || "") ? ' target="_blank" rel="noopener noreferrer"' : "");
 
-    let marqueeHTML = "";
-    if (window.clinicData?.marquee) {
-      const singlePass = clinicData.marquee
-        .map(
-          (item) =>
-            `<span><i class="fas ${item.icon}"></i> ${item.label}</span><span>•</span>`,
-        )
-        .join("");
-      const repeatedContent = singlePass + singlePass + singlePass;
+    const desktopItems = nav
+      .map((item) => {
+        if (item.dropdown) {
+          const subs = item.dropdown
+            .map((s) => `<li><a href="${prefix}services/${s.href}">${s.label}</a></li>`)
+            .join("");
+          return `<li class="has-menu" data-menu><button type="button" class="menu-trigger" aria-expanded="false" aria-controls="treatments-menu">${item.label}</button><ul class="submenu" id="treatments-menu">${subs}</ul></li>`;
+        }
+        return `<li><a href="${resolve(item.href)}"${ext(item.href)}>${item.label}</a></li>`;
+      })
+      .join("");
+    const mobileItems = nav
+      .map((item) =>
+        item.dropdown
+          ? `<li><a href="/#therapies">${item.label}</a></li>`
+          : `<li><a href="${resolve(item.href)}"${ext(item.href)}>${item.label}</a></li>`,
+      )
+      .join("");
 
-      marqueeHTML = `
-                <!-- Top Announcement Marquee Bar -->
-                <div class="top-marquee-bar">
-                    <div class="marquee-track">
-                        <div class="marquee-content">
-                            ${repeatedContent}
-                        </div>
-                        <div class="marquee-content" aria-hidden="true">
-                            ${repeatedContent}
-                        </div>
-                    </div>
-                </div>
-            `;
+    const flag = isEs
+      ? `<img src="${prefix}assets/images/home/flag-es.svg" width="32" height="32" alt="" class="lang-flag"><span class="lang-code">ES</span>`
+      : `<img src="${prefix}assets/images/home/flag-us.webp" width="32" height="32" alt="" class="lang-flag"><span class="lang-code">US</span>`;
+
+    if (!document.getElementById("header-v3-css")) {
+      const l = document.createElement("link");
+      l.id = "header-v3-css";
+      l.rel = "stylesheet";
+      l.href = prefix + "assets/css/header-v3.css?v=1.0";
+      document.head.appendChild(l);
     }
 
     root.innerHTML = `
-            <nav class="navbar navbar-expand-lg navbar-dark fixed-top d-flex flex-column p-0" aria-label="Main Navigation">
-                ${marqueeHTML}
-                <div class="container navbar-container">
-                    <a class="navbar-brand d-flex align-items-center" href="/">
-                        <img src="${prefix}assets/images/icons/logo.svg" alt="OVI Wellness Logo" class="logo-img">
+            <header class="site-header" data-header>
+                <div class="header-bar">
+                    <a class="brand" href="${prefix || "/"}" aria-label="OVI Wellness home">
+                        <img src="${prefix}assets/images/home/icons/logo.svg" width="239" height="86" alt="OVI Wellness">
                     </a>
 
-                    <div class="collapse navbar-collapse d-none d-lg-flex align-items-center" id="navbarNav">
-                        <ul class="navbar-nav ms-auto align-items-center" id="main-navbar-links"></ul>
-                        ${window.OVI_I18N ? window.OVI_I18N.renderDropdown("ms-lg-3 me-lg-2") : ""}
-                        <a href="tel:727-476-8966" class="header-phone ms-lg-2" aria-label="${window.OVI_I18N?.currentLang === "es" ? "Llámenos" : "Call us"}"><i class="fas fa-phone-alt" aria-hidden="true"></i></a>
-                        <a href="#consultation" class="btn cta-btn ms-lg-2">Book Your Consultation</a>
-                    </div>
+                    <nav class="primary-nav" aria-label="Main navigation">
+                        <ul>
+                            <li><a href="${prefix || "/"}"${isHome ? ' aria-current="page"' : ""}>${homeLabel}</a></li>
+                            ${desktopItems}
+                        </ul>
+                    </nav>
 
-                    <div class="d-flex align-items-center gap-2 d-lg-none">
-                        <a href="tel:727-476-8966" class="header-phone" aria-label="${window.OVI_I18N?.currentLang === "es" ? "Llámenos" : "Call us"}"><i class="fas fa-phone-alt" aria-hidden="true"></i></a>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Toggle Navigation">
-                            <span class="navbar-toggler-icon"></span>
+                    <div class="header-actions">
+                        <div class="lang" data-menu>
+                            <button type="button" class="lang-trigger menu-trigger" aria-expanded="false" aria-controls="lang-menu" aria-label="${isEs ? "ES, seleccionar idioma" : "US, select language"}">
+                                ${flag}
+                                <svg class="chev" width="11" height="7" viewBox="0 0 11 7" aria-hidden="true" focusable="false"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <ul class="submenu lang-menu" id="lang-menu">
+                                <li><button type="button" data-lang="en">English</button></li>
+                                <li><button type="button" data-lang="es">Español</button></li>
+                            </ul>
+                        </div>
+                        <a class="call-btn" href="tel:727-476-8966" aria-label="${isEs ? "Llámenos" : "Call OVI Wellness"}">
+                            <img src="${prefix}assets/images/home/icons/nav-call.svg" width="42" height="42" alt="">
+                        </a>
+                        <a class="btn btn-gold header-cta" href="#consultation">${bookLabel}</a>
+                        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                            <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="close-x" aria-hidden="true">X</span>
                         </button>
                     </div>
-
-                    <div class="offcanvas offcanvas-end d-lg-none" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
-                        <div class="offcanvas-header border-bottom border-secondary bg-transparent">
-                            <a class="navbar-brand d-flex align-items-center m-0" href="/">
-                                <img src="${prefix}assets/images/icons/logo.svg" alt="OVI Wellness Logo" class="logo-img">
-                            </a>
-                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                        </div>
-                        <div class="offcanvas-body d-flex flex-column text-center p-3">
-                            <div class="navbar-nav w-100 flex-grow-1 position-relative d-flex flex-column" id="mobile-navbar-links" style="overflow: hidden; height: 100%;">
-                                <div class="mobile-nav-main w-100 d-flex flex-column flex-grow-1" style="transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); height: 100%;">
-                                    <div class="p-0 m-0 w-100 mt-3">
-                                        <div class="w-100 mb-3"><a class="d-block p-2 text-decoration-none text-white fw-bold text-center" style="font-size: 1.3rem; letter-spacing: 1px;" href="/#treatments">Treatments</a></div>
-                                        <div class="w-100 mb-3"><a class="d-block p-2 text-decoration-none text-white fw-bold text-center" style="font-size: 1.3rem; letter-spacing: 1px;" href="${prefix}team">Team</a></div>
-                                        <div class="w-100 mb-3"><a class="d-block p-2 text-decoration-none text-white fw-bold text-center" style="font-size: 1.3rem; letter-spacing: 1px;" href="/#faqs">FAQs</a></div>
-                                        <div class="mobile-menu-hours py-2 px-3 mx-auto my-3 rounded-3 text-center" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(230, 195, 129, 0.25); max-width: 290px;">
-                                            <div class="d-flex align-items-center justify-content-center gap-2 mb-1" style="color: var(--primary-color, #e6c381); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 700;">
-                                                <i class="fas fa-clock"></i> <span>${window.OVI_I18N?.currentLang === "es" ? "Horario de Atención" : "Hours of Operation"}</span>
-                                            </div>
-                                            <div class="text-white fw-bold" style="font-size: 0.95rem; letter-spacing: 0.5px;">
-                                                ${window.OVI_I18N?.currentLang === "es" ? "Lunes – Jueves" : "Monday – Thursday"}: 10:00 AM – 5:00 PM
-                                            </div>
-                                            <div class="text-white-50 small mt-1" style="font-size: 0.8rem;">
-                                                ${window.OVI_I18N?.currentLang === "es" ? "Viernes – Domingo: Cerrado" : "Friday – Sunday: Closed"}
-                                            </div>
-                                        </div>
-                                        <div class="w-100 mb-3"><a class="d-block p-2 text-decoration-none text-white fw-bold text-center" style="font-size: 1.3rem; letter-spacing: 1px;" href="${prefix}blog">The Science</a></div>
-                                        <div class="w-100 mb-3"><a class="d-block p-2 text-decoration-none text-white fw-bold text-center" style="font-size: 1.3rem; letter-spacing: 1px;" href="https://www.carecredit.com/apply/?_gl=1*hpf3u3*_ga*MjcxMzY2MjgwLjE3OTIwMjYyMTQ.*_ga_SHD5X90J3V*czE3OTIwMjYyMTQkbzEkZzEkdDE3OTIwMjcyOTIkajU1JGwwJGgw" target="_blank" rel="noopener noreferrer">Care Credit</a></div>
-                                    </div>
-                                    <div class="mt-auto pb-4 pt-3 w-100">
-                                        <a href="#consultation" class="btn cta-btn w-100">${window.OVI_I18N?.currentLang === "es" ? "Reservar Consulta" : "Book Your Consultation"}</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
-            </nav>
+
+                <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+                    <ul>
+                        <li><a href="${prefix || "/"}"${isHome ? ' aria-current="page"' : ""}>${homeLabel}</a></li>
+                        ${mobileItems}
+                    </ul>
+                    <a class="btn btn-gold" href="#consultation">${bookLabel}</a>
+                </nav>
+            </header>
         `;
+
+    const start = () => window.OVI_initHeader && window.OVI_initHeader();
+    if (window.OVI_initHeader) start();
+    else {
+      const sc = document.createElement("script");
+      sc.src = prefix + "assets/js/core/header-v3.js?v=1.0";
+      sc.onload = start;
+      document.body.appendChild(sc);
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -171,84 +180,83 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       : "Form Consent Disclaimer";
     const legalResults = isEs ? "Descargo de Resultados" : "Results Disclaimer";
 
+    const footerServices = (window.clinicData?.navigation?.[0]?.dropdown || []).filter((s) => s && s.href && s.label);
+    const disclaimerParas = disclaimerText.split(/ (?=Prescription treatments|Los tratamientos con receta)/);
+    const fdaData = window.clinicData?.i18nComponents?.disclosures || {};
+    const fdaTitle = isEs ? (fdaData.fdaTitle || "Divulgación de Medicamentos Compuestos:") : "Compounded Medication Disclosure:";
+    const fdaText = fdaData.fdaText || "Compounded medications are not FDA-approved. The FDA does not review compounded medications for safety, effectiveness, or quality before they are marketed. These products are prepared by a licensed pharmacy for individual patients when a licensed clinician determines that an FDA-approved product does not meet that patient’s specific clinical needs.";
+    if (!document.getElementById("footer-v3-css")) {
+      const l = document.createElement("link");
+      l.id = "footer-v3-css";
+      l.rel = "stylesheet";
+      l.href = prefix + "assets/css/footer-v3.css?v=1.1";
+      document.head.appendChild(l);
+    }
+
     root.innerHTML = `
-            <footer class="footer py-5 text-center text-md-start" id="consultation">
-                <div class="container py-4">
-                    <div class="row align-items-stretch g-4">
-                        <div class="col-lg-4 align-self-center mb-5 mb-lg-0 text-center text-lg-start">
-                            <h2 class="mb-4 text-white">${readyTitle}</h2>
-                            <p class="mb-4 text-white-50 mx-auto mx-lg-0" style="max-width: 500px;">${readyDesc}</p>
-                            <a href="#consultation" class="btn cta-btn btn-lg mt-2">${ctaBtnText}</a>
-                        </div>
-                        <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
-                            <div class="bg-dark bg-opacity-25 p-4 rounded border border-secondary text-start mx-auto shadow-sm h-100" style="max-width: 400px;">
-                                <h4 class="text-primary mb-4 font-family-bebas">${ourServicesTitle}</h4>
-                                <ul class="list-unstyled mb-0" id="footer-services-list"></ul>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
-                            <div class="bg-dark bg-opacity-25 p-4 rounded border border-secondary text-start mx-auto shadow-sm h-100" style="max-width: 400px;">
-                                <h4 class="text-primary mb-4 font-family-bebas">${clinicInfoTitle}</h4>
-                                <p class="mb-3">
-                                    <a href="${c.address.mapUrl || "https://maps.app.goo.gl/SFCiAXwWWKjuANvf8"}" target="_blank" rel="noopener noreferrer" class="footer-text-soft text-decoration-none">
-                                        <i class="fas fa-map-marker-alt text-primary me-3 w-15px text-center"></i> ${(c.address.street || "").replace(/,+$/, "")}<br><span class="ms-4 ps-2">${(c.address.city || "").replace(/,+$/, "")}, ${c.address.state} ${c.address.zip}</span>
-                                    </a>
-                                </p>
-                                <p class="mb-3">
-                                    <a href="tel:${dashedPhone(c.phone)}" class="footer-text-soft text-decoration-none">
-                                        <i class="fas fa-phone-alt text-primary me-3 w-15px text-center"></i> ${c.phone}
-                                    </a>
-                                </p>
-                                ${
-                                  c.fax
-                                    ? `
-                                <p class="mb-3">
-                                    <span class="footer-text-soft text-decoration-none">
-                                        <i class="fas fa-fax text-primary me-3 w-15px text-center"></i> ${c.fax}
-                                    </span>
-                                </p>`
-                                    : ""
-                                }
-                                <p class="mb-3">
-                                    <a href="mailto:${c.email}" class="footer-text-soft text-decoration-none">
-                                        <i class="fas fa-envelope text-primary me-3 w-15px text-center"></i> ${c.email}
-                                    </a>
-                                </p>
-                                <p class="mb-0"><a href="${c.socials.instagram.url}" target="_blank" rel="noopener noreferrer" class="footer-text-soft text-decoration-none"><i class="fab fa-instagram text-primary me-3 w-15px text-center"></i> ${c.socials.instagram.handle}</a></p>
-                                ${c?.socials?.facebook ? `<p class="mb-0 mt-2"><a href="${c.socials.facebook.url}" target="_blank" rel="noopener noreferrer" class="footer-text-soft text-decoration-none"><i class="fab fa-facebook-f text-primary me-3 w-15px text-center"></i> ${c.socials.facebook.handle}</a></p>` : ""}
-                                <hr class="border-secondary my-4">
-                                <p class="footer-text-soft mb-2 d-flex align-items-start"><i class="fas fa-clock text-primary me-3 w-15px text-center mt-1 flex-shrink-0"></i> <span><strong>${c.hours[0].days}:</strong> <span class="text-nowrap">${c.hours[0].time}</span></span></p>
-                                <p class="footer-text-soft mb-0 d-flex align-items-start"><i class="fas fa-clock text-primary me-3 w-15px text-center mt-1 flex-shrink-0 opacity-0"></i> <span><strong>${c.hours[1].days}:</strong> <span class="text-nowrap">${c.hours[1].time}</span></span></p>
-                            </div>
-                        </div>
+            <footer class="site-footer" id="consultation">
+                <div class="container">
+                    <div class="footer-top">
+                        <a class="brand" href="${prefix || "./"}" aria-label="OVI Wellness home"><img src="${prefix}assets/images/home/icons/logo.svg" width="239" height="86" alt="OVI Wellness" loading="lazy"></a>
+                        <a href="https://stpetebeachvacationrentals.net/" target="_blank" rel="noopener noreferrer"><img class="vibe-badge" src="${prefix}assets/images/home/vibe-checked-badge.svg" width="126" height="55" alt="Vibe Checked" loading="lazy"></a>
                     </div>
 
-                    <div class="mt-5 text-center">
-                        <a href="https://stpetebeachvacationrentals.net/" target="_blank" rel="noopener noreferrer">
-                            <img src="https://stpetebeachvacationrentals.net/wp-content/uploads/2026/03/Vibe-Checked-Badge.svg" alt="Vibe Checked" loading="lazy" style="max-width: 220px; height: auto;" />
-                        </a>
+                    <div class="footer-cols">
+                        <section class="f-clinic" aria-labelledby="f-clinic-title">
+                            <h2 id="f-clinic-title">${clinicInfoTitle}</h2>
+                            <ul class="info-list">
+                                <li><img src="${prefix}assets/images/home/icons/f-pin.svg" width="19" height="28" alt=""><p><strong>${isEs ? "Dirección:" : "Address:"}</strong><br><a href="${c.address.mapUrl || "https://maps.app.goo.gl/SFCiAXwWWKjuANvf8"}" target="_blank" rel="noopener noreferrer">${(c.address.street || "").replace(/,+$/, "")}<br>${(c.address.city || "").replace(/,+$/, "")}, ${c.address.state} ${c.address.zip}</a></p></li>
+                                <li><img src="${prefix}assets/images/home/icons/f-phone.svg?v=2" width="26" height="26" alt=""><p><strong>${isEs ? "Teléfono:" : "Phone:"}</strong> <a href="tel:${dashedPhone(c.phone)}">${c.phone}</a></p></li>
+                                <li><img src="${prefix}assets/images/home/icons/f-mail.svg?v=2" width="26" height="20" alt=""><p><strong>Email:</strong> <a href="mailto:${c.email}">${c.email}</a></p></li>
+                            </ul>
+                            <div class="f-seal"><a href="https://www.legitscript.com/websites/?checker_keywords=oviwellness.com" target="_blank" rel="noopener noreferrer" title="Verify LegitScript Approval for www.oviwellness.com"><img src="https://static.legitscript.com/seals/52327309.png" alt="Verify Approval for www.oviwellness.com" width="73" height="79" loading="lazy"></a></div>
+                        </section>
+
+                        <section class="f-services" aria-labelledby="f-services-title">
+                            <h2 id="f-services-title">${ourServicesTitle}</h2>
+                            <ul class="svc-list">${footerServices.map((s) => `<li><a href="${prefix}services/${s.href}">${s.label}</a></li>`).join("")}</ul>
+                        </section>
+
+                        <section class="f-hours" aria-labelledby="f-hours-title">
+                            <h2 id="f-hours-title">${isEs ? "Horario de Atención" : "Hours of Operation"}</h2>
+                            <div class="hours-row">
+                                <img src="${prefix}assets/images/home/icons/f-clock.svg" width="26" height="26" alt="">
+                                <p>${isEs ? "<strong>Horario de Atención:</strong><br>Lunes - Jueves:<br>10:00 AM - 5:00 PM<br>Viernes - Domingo: <strong>Cerrado</strong>" : "<strong>Hours of Operation:</strong><br>Monday - Thursday:<br>10:00 AM - 5:00 PM<br>Friday - Sunday: <strong>Closed</strong>"}</p>
+                            </div>
+                            <h2 class="follow-title">${isEs ? "Síganos" : "Follow Us"}</h2>
+                            <ul class="social">
+                                ${c?.socials?.facebook ? `<li><a href="${c.socials.facebook.url}" target="_blank" rel="noopener noreferrer" aria-label="OVI Wellness on Facebook"><img src="${prefix}assets/images/home/icons/f-fb.svg" width="15" height="28" alt=""></a></li>` : ""}
+                                ${c?.socials?.instagram ? `<li><a href="${c.socials.instagram.url}" target="_blank" rel="noopener noreferrer" aria-label="OVI Wellness on Instagram"><img src="${prefix}assets/images/home/icons/f-ig.svg" width="21" height="21" alt=""></a></li>` : ""}
+                            </ul>
+                        </section>
+
+                        <section class="f-map" aria-labelledby="f-map-title">
+                            <h2 id="f-map-title">${isEs ? "Ubíquenos" : "Locate Us"}</h2>
+                            <iframe title="Map showing OVI Wellness at 5029 Central Ave, St. Petersburg, FL" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3527.2797!2d-82.704386!3d27.771276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88c2e326912c3f67%3A0x62e28e7652a7247!2sOVI%20Wellness!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                        </section>
                     </div>
 
-                    <div class="mt-5 pt-4 border-top border-secondary text-center">
-                        <p class="text-white-50 max-w-950 mx-auto mb-3" style="font-size: 0.78rem; line-height: 1.6;">
-                            <strong>${disclaimerTitle}</strong> ${disclaimerText}
-                        </p>
-                        <p class="mb-1 text-white-50"><small><strong>Optimal Vitality Institute, LLC d/b/a OVI Wellness</strong></small></p>
-                        <p class="mb-1 text-white-50"><small>${isEs ? "Con licencia en el Estado de Florida" : "Licensed in the State of Florida"}</small></p>
-                        <p class="mb-3 text-white-50"><small>${copyrightText}</small></p>
-                        <div class="d-flex flex-wrap justify-content-center align-items-center mb-0 text-white-50" style="font-size: 0.75rem; gap: 8px 12px;">
-                            <a href="${prefix}legal#privacy" class="text-white-50 text-decoration-none hover-white">${legalPrivacy}</a> &bull;
-                            <a href="${prefix}legal#hipaa" class="text-white-50 text-decoration-none hover-white">${legalHipaa}</a>
-                        </div>
+                    <div class="legal">
+                        <p><strong>${disclaimerTitle}</strong></p>
+                        ${disclaimerParas.map((t) => `<p>${t}</p>`).join("")}
+                        <p class="legal-gap"><strong>${fdaTitle}</strong></p>
+                        <p>${fdaText}</p>
+                        <p class="legal-gap"><strong>${isEs ? "Área de servicio:" : "Service Area:"}</strong> ${isEs ? "OVI Wellness brinda atención en persona en nuestra clínica en 5029 Central Ave, St. Petersburg, Florida, y por telesalud a pacientes con una dirección válida en Florida." : "OVI Wellness provides care in person at our clinic at 5029 Central Ave, St. Petersburg, Florida, and by telehealth to patients with a valid Florida address."}</p>
+                        <p class="legal-gap"><strong>Optimal Vitality Institute, LLC d/b/a OVI Wellness</strong><br><span class="light">${isEs ? "Con licencia en el Estado de Florida" : "Licensed in the State of Florida"}</span></p>
+                    </div>
+
+                    <div class="footer-bottom">
+                        <p>${copyrightText}</p>
+                        <p><a href="${prefix}legal#privacy">${legalPrivacy}</a><span aria-hidden="true">&bull;</span><a href="${prefix}legal#hipaa">${legalHipaa}</a></p>
                     </div>
                 </div>
             </footer>
 
-            <div id="mobile-sticky-cta" class="d-lg-none position-fixed bottom-0 start-0 w-100 p-3" style="z-index: 1040; pointer-events: none;">
+            ${document.body.classList.contains("home-v3") ? "" : `<div id="mobile-sticky-cta" class="d-lg-none position-fixed bottom-0 start-0 w-100 p-3" style="z-index: 1040; pointer-events: none;">
                 <a href="#consultation" class="btn cta-btn w-100 py-3 shadow-lg fs-6 fw-bold text-uppercase d-flex align-items-center justify-content-center" style="border-radius: 50px; pointer-events: auto; letter-spacing: 1px;">
                     <i class="fas fa-calendar-check me-2"></i>
                 </a>
-            </div>
+            </div>`}
         `;
   }
 
@@ -762,6 +770,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     // 1. Create and inject modal container to document body if it doesn't exist
     if (document.getElementById("consultationModal")) return;
 
+    // Intercept clicks to any #consultation button and open external booking link
+    const BOOKING_URL =
+      "https://www.optimantra.com/optimus/patient/patientaccess/prospects?pid=a2poUjdvMUpIY0I1S3ZSY2ZUaFRjZz09";
+    document.addEventListener("click", function (e) {
+      const targetLink = e.target.closest('a[href="#consultation"]');
+      if (targetLink) {
+        e.preventDefault();
+        window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
+      }
+    });
+
+    // Pages that don't load Bootstrap (the homepage) only need the booking link above.
+    if (typeof bootstrap === "undefined") return;
+
     const modalHTML = `
         <div class="modal fade" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel" aria-hidden="true" data-bs-backdrop="static">
           <div class="modal-dialog modal-dialog-centered modal-md">
@@ -900,17 +922,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.body.appendChild(modalElement);
 
     const bootstrapModal = new bootstrap.Modal(modalElement);
-
-    // Intercept clicks to any #consultation button and open external booking link
-    const BOOKING_URL =
-      "https://www.optimantra.com/optimus/patient/patientaccess/prospects?pid=a2poUjdvMUpIY0I1S3ZSY2ZUaFRjZz09";
-    document.addEventListener("click", function (e) {
-      const targetLink = e.target.closest('a[href="#consultation"]');
-      if (targetLink) {
-        e.preventDefault();
-        window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
-      }
-    });
 
     const form = document.getElementById("consultationForm");
     const steps = form.querySelectorAll(".modal-step");

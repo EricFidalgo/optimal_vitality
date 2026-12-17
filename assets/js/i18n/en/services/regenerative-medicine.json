@@ -20,7 +20,7 @@
   "pageDescription": "Doctor-led PRP for joints, skin and hair in St. Petersburg, FL, plus the P-Shot. Learn how PRP works and book a consultation.",
   "heroHeadline": "Regenerative Medicine<br><span class=\"text-primary\">Under Physician Care</span>",
   "heroTitle": "PRP & Regenerative Medicine in St. Petersburg, FL",
-  "heroSubheadline": "Prescription PRP Regenerative Protocols, physician-led and overseen by a board-certified doctor in St. Petersburg, FL.",
+  "heroSubheadline": "Prescription PRP Regenerative Protocols, physician-led and overseen by a licensed physician in St. Petersburg, FL.",
   "heroCTA": "Book Your Doctor Call Today",
   "quiz": {
     "badge": "Quick 1-Minute Assessment",
@@ -106,7 +106,7 @@
         "icon": "fa-cut",
         "desc": "PRP is used off-label for some types of hair thinning, and results vary.",
         "goalModifiers": {
-          "no": "First-time plan designed to activate sleeping hair roots over simple sessions.",
+          "no": "First-time plan built around a short series of simple sessions, when clinically appropriate. Results vary.",
           "yes": "Maintenance sessions may be recommended by your provider. Results vary."
         },
         "social": "82 patients saw visible hair density improvements with this plan."
@@ -190,14 +190,14 @@
       {
         "icon": "fa-leaf",
         "name": "Hair PRP",
-        "tag": "Thicker Hair",
-        "description": "PRP and PRP scalp treatments that awaken sleeping hair roots for thicker, fuller hair growth."
+        "tag": "Hair Thinning",
+        "description": "PRP scalp treatments that a licensed provider may consider for thinning hair when clinically appropriate. Individual results vary."
       },
       {
         "icon": "fa-heartbeat",
         "name": "Joint & Knee Recovery",
-        "tag": "Pain Relief",
-        "description": "Targeted PRP and PRP injections for knees, shoulders, and hips—so you can move without pain."
+        "tag": "Joint Concerns",
+        "description": "PRP injections for knees, shoulders, and hips that a licensed provider may consider when clinically appropriate. Individual results vary."
       }
     ]
   },
@@ -332,7 +332,7 @@
     },
     {
       "question": "What does the doctor-guided regenerative program include?",
-      "answer": "Your program includes a full medical consultation with a board-certified doctor, your customized in-office PRP or PRP treatment, topical numbing for comfort, and follow-up progress check-ins."
+      "answer": "Your program includes a full medical consultation with a licensed physician, your customized in-office PRP or PRP treatment, topical numbing for comfort, and follow-up progress check-ins."
     },
     {
       "question": "Are PRP injections painful?",

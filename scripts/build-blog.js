@@ -9,6 +9,8 @@
  *      (so search engines and link previews see the content without running JS).
  *   3. Updates the blog post URLs in sitemap.xml between the
  *      <!-- blog-posts:start --> and <!-- blog-posts:end --> markers.
+ *   4. Fills the homepage "Latest Blogs" cards (3 newest posts) between the
+ *      <!-- latest-blogs:start --> and <!-- latest-blogs:end --> markers in index.html.
  *
  * Section text is Markdown (lists, tables, links, bold, sub-headings) and is converted to HTML here,
  * so blog.json and the generated pages both carry ready-to-show HTML.
@@ -458,6 +460,38 @@ function buildSitemap(posts) {
   return writeIfChanged(file, next) ? ["sitemap.xml"] : [];
 }
 
+// -- 4. homepage "Latest Blogs" cards ---------------------------------------
+
+function buildHomeLatest(posts) {
+  const file = path.join(ROOT, "index.html");
+  const html = fs.readFileSync(file, "utf8");
+  const start = "<!-- latest-blogs:start -->";
+  const end = "<!-- latest-blogs:end -->";
+  const a = html.indexOf(start);
+  const b = html.indexOf(end);
+  if (a === -1 || b === -1 || b < a) return []; // homepage has no Latest Blogs block
+  const cards = posts
+    .slice(0, 3)
+    .map((p) => {
+      const e = p.en;
+      const url = `/blog/${p.id}`;
+      const img = e.image
+        ? `\n                        <a href="${url}" tabindex="-1" aria-hidden="true"><img src="${esc(e.image)}" width="800" height="533" alt="" loading="lazy" decoding="async"></a>`
+        : "";
+      return `                    <li class="blog-card" data-slide>${img}
+                        <div class="blog-body">
+                            <time class="blog-date" datetime="${p.iso}">${esc(e.date)}</time>
+                            <h3><a href="${url}">${esc(e.title)}</a></h3>
+                            <p>${esc(e.excerpt)}</p>
+                            <a class="read-more" href="${url}">Read More<span class="sr-only"> about ${esc(e.title)}</span></a>
+                        </div>
+                    </li>`;
+    })
+    .join("\n");
+  const next = html.slice(0, a + start.length) + "\n" + cards + "\n" + html.slice(b);
+  return writeIfChanged(file, next) ? ["index.html"] : [];
+}
+
 // -- main -------------------------------------------------------------------
 
 (async () => {
@@ -466,6 +500,7 @@ function buildSitemap(posts) {
   const jsonChanged = buildBlogJson(posts);
   const pages = buildPages(posts);
   const sitemapChanged = buildSitemap(posts);
+  const homeChanged = buildHomeLatest(posts);
 
   // Large images slow the page down; say so instead of failing.
   const heavy = new Set();
@@ -479,7 +514,7 @@ function buildSitemap(posts) {
 
   const spanishPending = posts.filter((p) => !p.spanishReady).map((p) => p.id);
   console.log(`build-blog: ${posts.length} published post(s)`);
-  console.log(`  updated: ${[...jsonChanged, ...pages.changed, ...sitemapChanged].join(", ") || "nothing (already up to date)"}`);
+  console.log(`  updated: ${[...jsonChanged, ...pages.changed, ...sitemapChanged, ...homeChanged].join(", ") || "nothing (already up to date)"}`);
   if (pages.removed.length) console.log(`  removed: ${pages.removed.join(", ")}`);
   if (heavy.size) console.log(`  note: large image(s), compress to under about 200 KB for fast pages: ${[...heavy].join(", ")}`);
   if (spanishPending.length) console.log(`  note: no Spanish yet (English shown on /es): ${spanishPending.join(", ")}`);

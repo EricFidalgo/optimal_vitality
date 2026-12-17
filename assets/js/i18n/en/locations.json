@@ -46,7 +46,7 @@
       {
         "title": "Peptide Therapy",
         "icon": "fa-vial",
-        "desc": "Peptide therapy for patients interested in support for tissue recovery, muscle recovery and gut health, prescribed after a medical evaluation. Peptides are compounded and are not FDA-approved. Results vary.",
+        "desc": "Peptide therapy for patients interested in support for recovery and gut health, prescribed after a medical evaluation. Peptides are compounded and are not FDA-approved. Results vary.",
         "link": "services/peptides",
         "linkText": "Explore Peptides"
       },
@@ -134,7 +134,7 @@
       {
         "title": "Peptide Therapy",
         "icon": "fa-vial",
-        "desc": "Peptide therapy for patients interested in support for tissue recovery, muscle recovery and gut health, prescribed after a medical evaluation. Peptides are compounded and are not FDA-approved. Results vary.",
+        "desc": "Peptide therapy for patients interested in support for recovery and gut health, prescribed after a medical evaluation. Peptides are compounded and are not FDA-approved. Results vary.",
         "link": "services/peptides",
         "linkText": "Explore Peptides"
       },

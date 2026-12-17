@@ -20,7 +20,7 @@
   "pageDescription": "Doctor-guided medical weight loss in St. Petersburg, FL with semaglutide or tirzepatide when appropriate. Labs, nutrition and monthly check-ins.",
   "heroHeadline": "Medical Weight<br><span class=\"text-primary\">Management</span>",
   "heroTitle": "Medical Weight Loss With GLP-1s in St. Petersburg, FL",
-  "heroSubheadline": "Prescription GLP-1 options (including semaglutide and tirzepatide), physician-led and overseen by a board-certified doctor in St. Petersburg, FL.",
+  "heroSubheadline": "Prescription GLP-1 options (including semaglutide and tirzepatide), physician-led and overseen by a licensed physician in St. Petersburg, FL.",
   "heroCTA": "Book Your Doctor Call Today",
   "quiz": {
     "badge": "Quick 1-Minute Assessment",
@@ -33,8 +33,8 @@
         {
           "value": "weight",
           "icon": "fa-weight",
-          "title": "Lose Weight Fast",
-          "desc": "Burn body fat without feeling hungry all day."
+          "title": "Weight Management",
+          "desc": "Discuss clinician-guided options that may support appetite and weight goals."
         },
         {
           "value": "metabolic",

@@ -4,12 +4,12 @@
   "tabLabel": "Peptide Therapy",
   "href": "peptides",
   "title": "Peptide-Related Consultation",
-  "lead": "Clinical evaluation to support the body's natural processes related to joint well-being and cellular recovery.",
-  "description": "Peptide therapy is a prescription option that a licensed clinician may consider for patients interested in support for joint comfort, recovery, sleep and body composition. Whether it is appropriate for you is decided after a medical evaluation. Results vary.",
+  "lead": "Clinical evaluation to determine whether peptide therapy may be appropriate for recovery-related concerns. Individual results vary.",
+  "description": "Peptide therapy is a prescription option that a licensed clinician may consider for patients interested in support for recovery and sleep, when clinically appropriate. Whether it is appropriate for you is decided after a medical evaluation. Results vary.",
   "icon": "fa-vial",
   "delay": "-2s",
   "features": [
-    "Support for joint, tendon & muscle recovery",
+    "Evaluation for recovery-related concerns",
     "Support for restful sleep",
     "Support for gut & immune health",
     "Supervised by licensed clinicians"
@@ -17,10 +17,10 @@
   "image": "assets/images/photos/peptide-therapy.jpg",
   "ctaText": "Book Your Doctor Consultation",
   "pageTitle": "Peptide Therapy Clinic in St. Petersburg, FL | OVI Wellness",
-  "pageDescription": "Doctor-prescribed peptide therapy in St. Petersburg, FL for recovery, sleep and body composition, with labs and medical monitoring. Book a consult.",
+  "pageDescription": "Doctor-prescribed peptide therapy in St. Petersburg, FL, considered when clinically appropriate, with labs and medical monitoring. Individual results vary. Book a consult.",
   "heroHeadline": "Peptide Therapy<br><span class=\"text-primary\">Under Physician Care</span>",
   "heroTitle": "Peptide Therapy in St. Petersburg, FL",
-  "heroSubheadline": "Prescription Peptide protocols, physician-led and overseen by a board-certified doctor in St. Petersburg, FL.",
+  "heroSubheadline": "Prescription Peptide protocols, physician-led and overseen by a licensed physician in St. Petersburg, FL.",
   "heroCTA": "Book Your Doctor Call Today",
   "quiz": {
     "badge": "Quick 1-Minute Assessment",
@@ -51,8 +51,8 @@
         {
           "value": "body",
           "icon": "fa-fire",
-          "title": "Body Composition",
-          "desc": "Holding extra weight despite eating clean and exercising."
+          "title": "Weight & Metabolic Health",
+          "desc": "Concerns about weight despite healthy habits. A clinician can evaluate whether treatment is appropriate."
         }
       ]
     },
@@ -88,7 +88,7 @@
           "value": "train",
           "icon": "fa-dumbbell",
           "title": "Get Back to Workouts",
-          "desc": "Move without pain and exercise with full strength."
+          "desc": "Talk with a clinician about whether peptide therapy may be appropriate for your recovery goals."
         },
         {
           "value": "muscle",
@@ -113,14 +113,14 @@
     "protocols": {
       "pain": {
         "tag": "Recommended Joint Support Plan",
-        "name": "Joint & Tissue Support Plan",
+        "name": "Recovery Support Plan",
         "peptides": "Options selected per clinical protocol",
         "icon": "fa-shield-alt",
         "desc": "A doctor-prescribed option your provider may consider for joint, tendon and muscle recovery, if it is clinically appropriate.",
         "goalModifiers": {
           "train": "May be considered by your provider as part of a plan to support a return to activity.",
           "muscle": "May be considered as part of a plan to support recovery and muscle rebuilding.",
-          "feel": "May be considered as part of a plan to support joint comfort and rest.",
+          "feel": "May be considered as part of a plan to support rest, when clinically appropriate.",
           "fat": "May be considered as part of a plan to help you stay active."
         },
         "social": "Results vary by patient."
@@ -135,7 +135,7 @@
           "train": "May be considered by your provider as part of a plan to support training and recovery.",
           "muscle": "May be considered as part of a plan to support lean muscle goals.",
           "feel": "May be considered as part of a plan to support sleep and energy.",
-          "fat": "May be considered alongside diet and exercise for body-composition goals."
+          "fat": "May be considered alongside diet and exercise, when clinically appropriate. Individual results vary."
         },
         "social": "Results vary by patient."
       },
@@ -154,16 +154,16 @@
         "social": "Results vary by patient."
       },
       "body": {
-        "tag": "Body Composition Plan",
-        "name": "Lean Muscle & Body Composition Support",
+        "tag": "Metabolic Health Plan",
+        "name": "Metabolic & Recovery Evaluation",
         "peptides": "Protocols selected after clinical evaluation",
         "icon": "fa-fire",
-        "desc": "A prescription option your provider may consider alongside nutrition and exercise for body-composition goals.",
+        "desc": "A prescription option your provider may consider alongside nutrition and exercise, when clinically appropriate. Individual results vary.",
         "goalModifiers": {
           "train": "May be considered as part of a plan to support training.",
-          "muscle": "May be considered alongside diet and exercise for body-composition goals.",
+          "muscle": "May be considered alongside diet and exercise, when clinically appropriate. Individual results vary.",
           "feel": "May be considered as part of a plan to support sleep and daily focus.",
-          "fat": "Designed for body-composition goals alongside diet and exercise."
+          "fat": "A clinician may consider this alongside diet and exercise, when clinically appropriate. Individual results vary."
         },
         "social": "Results vary by patient."
       }
@@ -194,8 +194,8 @@
         "detail": "People who took store vitamins or joint pills without getting real relief."
       },
       {
-        "label": "Want Muscle & Deep Sleep",
-        "detail": "Active men and women interested in support for body composition, sleep, and recovery."
+        "label": "Recovery & Sleep",
+        "detail": "Active men and women interested in an evaluation for sleep and recovery concerns."
       },
       {
         "label": "Ready for Doctor Care",
@@ -210,9 +210,9 @@
     "items": [
       {
         "icon": "fa-running",
-        "name": "Recovery & Tissue Support",
-        "tag": "Joint Support",
-        "description": "Supports joint comfort, tissue recovery, and training response when clinically appropriate."
+        "name": "Recovery Evaluation",
+        "tag": "Recovery",
+        "description": "May be considered when clinically appropriate for recovery-related concerns. Individual results vary."
       },
       {
         "icon": "fa-kit-medical",
@@ -228,9 +228,9 @@
       },
       {
         "icon": "fa-bolt-lightning",
-        "name": "Body Composition Support",
-        "tag": "Body Composition",
-        "description": "Used alongside lifestyle measures to support body-composition goals."
+        "name": "Metabolic Health Evaluation",
+        "tag": "Metabolic Health",
+        "description": "A clinician may consider this alongside lifestyle measures when clinically appropriate. Individual results vary."
       },
       {
         "icon": "fa-battery-full",
@@ -312,7 +312,7 @@
       },
       {
         "icon": "fa-fire",
-        "label": "Body Composition"
+        "label": "Metabolic Health"
       },
       {
         "icon": "fa-brain",
@@ -330,7 +330,7 @@
         "with": "Guided by a licensed clinician"
       },
       {
-        "metric": "Joint Comfort",
+        "metric": "Recovery",
         "without": "Over-the-counter products only",
         "with": "Evaluated and monitored by a clinician"
       },
@@ -352,16 +352,16 @@
     ],
     "stacks": [
       {
-        "name": "Joint & Tissue Support Plan",
+        "name": "Recovery Support Plan",
         "tag": "Most Popular",
         "compounds": "Options selected per clinical protocol",
-        "description": "Combines options for joint comfort and tissue recovery."
+        "description": "Options selected by your clinician for recovery-related concerns. Individual results vary."
       },
       {
         "name": "Lean Muscle Support Plan",
         "tag": "Strength Support",
         "compounds": "Metabolic options per clinical evaluation",
-        "description": "For active adults with body-composition goals who want lean-muscle support and better sleep, when clinically appropriate."
+        "description": "For active adults interested in an evaluation for recovery and sleep concerns, when clinically appropriate. Individual results vary."
       },
       {
         "name": "Energy & Recovery Support Plan",
@@ -378,7 +378,7 @@
     },
     {
       "question": "What does the doctor-guided peptide program include?",
-      "answer": "Your program includes direct medical consultations with a board-certified doctor, baseline blood testing, custom compounded peptides prepared by a licensed pharmacy, and ongoing check-ins. Compounded peptides are not FDA-approved."
+      "answer": "Your program includes direct medical consultations with a licensed physician, baseline blood testing, custom compounded peptides prepared by a licensed pharmacy, and ongoing check-ins. Compounded peptides are not FDA-approved."
     },
     {
       "question": "How are peptide treatments administered?",

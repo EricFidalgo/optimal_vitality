@@ -20,7 +20,7 @@
   "pageDescription": "Doctor-led TRT and bioidentical hormone therapy for men and women in St. Petersburg, FL. Lab-based dosing, ongoing monitoring. Book a consult.",
   "heroHeadline": "Hormone Therapy<br><span class=\"text-primary\">Under Physician Care</span>",
   "heroTitle": "TRT & Hormone Therapy in St. Petersburg, FL",
-  "heroSubheadline": "Prescription TRT & Bio-Identical Hormone therapy, physician-led and overseen by a board-certified doctor in St. Petersburg, FL.",
+  "heroSubheadline": "Prescription TRT & Bio-Identical Hormone therapy, physician-led and overseen by a licensed physician in St. Petersburg, FL.",
   "heroCTA": "Book Your Doctor Call Today",
   "quiz": {
     "badge": "Quick 1-Minute Assessment",
@@ -116,7 +116,7 @@
         "name": "Strong Body & Fat Burn Reset",
         "peptides": "TRT & Bio-Identical Growth Support",
         "icon": "fa-dumbbell",
-        "desc": "A doctor-guided evaluation and, if clinically appropriate, a treatment plan for patients with concerns about muscle, body composition or recovery.",
+        "desc": "A doctor-guided evaluation and, if clinically appropriate, a treatment plan for patients with concerns about energy, muscle or recovery.",
         "goalModifiers": {
           "yes": "Your recent labs will help our doctor decide whether treatment is appropriate and, if so, set a starting dose.",
           "no": "Our doctor will get your simple bloodwork done to check your testosterone and energy markers."
@@ -149,8 +149,8 @@
         "detail": "People who tried over-the-counter vitamins or workouts without getting real results."
       },
       {
-        "label": "Want Muscle & Energy",
-        "detail": "Men and women interested in support for muscle, body composition and energy, as clinically appropriate."
+        "label": "Low Energy & Related Symptoms",
+        "detail": "Men and women interested in an evaluation for energy and related symptoms, as clinically appropriate."
       },
       {
         "label": "Ready for Doctor Care",
@@ -271,7 +271,7 @@
       },
       {
         "icon": "fa-dumbbell",
-        "label": "Body Composition"
+        "label": "Metabolic Health"
       },
       {
         "icon": "fa-moon",
@@ -333,7 +333,7 @@
     },
     {
       "question": "What does the doctor-guided hormone program include?",
-      "answer": "Your program includes direct consultations with our board-certified medical doctor, full baseline and follow-up blood tests, custom hormone preparations (some are compounded and are not FDA-approved), and ongoing medical check-ins."
+      "answer": "Your program includes direct consultations with our licensed medical doctor, full baseline and follow-up blood tests, custom hormone preparations (some are compounded and are not FDA-approved), and ongoing medical check-ins."
     },
     {
       "question": "When might I notice changes from hormone therapy?",
