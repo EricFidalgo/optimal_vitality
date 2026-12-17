@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>The Energy Drain Quiz | OVI Wellness</title>
     <!-- Unlisted page: not in the navigation or sitemap, and search engines are told not to index it. -->
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://oviwellness.com/performance-score">
+    <!-- Google Tag Manager | Mack Media Group -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N75755JZ');</script>
+    <!-- End Google Tag Manager -->
     <meta name="referrer" content="no-referrer">
     <link rel="icon" href="assets/images/icons/icon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,6 +39,10 @@
         .opt:hover, .opt:focus-visible, .opt.on { background: var(--gold); color: var(--dark); }
         .btn { display: inline-block; background: var(--gold); color: var(--dark); border: 0; padding: 14px 28px; font-weight: 700; text-decoration: none; text-align: center; }
         .btn.full { display: block; width: 100%; }
+        .btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 10px 20px; font-size: .9rem; font-weight: 600; }
+        .btn.cta { background: linear-gradient(180deg, #34c27a, #1b9460); color: #fff; font-size: 1.2rem; padding: 20px 28px; margin: 22px 0 8px; box-shadow: 0 8px 24px rgba(52,194,122,.35); text-transform: none; }
+        .btn.cta::after { content: " \2192"; }
+        .share { border-top: 1px solid rgba(230,195,129,.25); margin-top: 18px; padding-top: 16px; }
         .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 8px 0; margin-top: 14px; }
         .score { font-size: 3.2rem; font-weight: 700; color: var(--gold); line-height: 1; }
         .band { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 6px 0 16px; }
@@ -50,8 +58,8 @@
     </style>
 </head>
 <body>
-    <div class="review" id="review-banner">Draft for client review. This page is unlisted and does not collect any information yet.</div>
-    <header><img src="assets/images/icons/logo.svg" alt="OVI Wellness"></header>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N75755JZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <header><img id="logo" src="assets/images/icons/logo.svg" alt="OVI Wellness"></header>
     <main>
         <p class="page-title">The Energy Drain Quiz</p>
         <div class="card" id="app"><noscript>Please turn on JavaScript to take the assessment.</noscript></div></main>
@@ -64,10 +72,14 @@
 (function () {
   "use strict";
 
-  // Paste the OVI Jotform HIPAA form address here to switch the contact step on, e.g.
-  // "https://hipaa.jotform.com/000000000000000". While empty, a placeholder is shown.
-  var JOTFORM_URL = "";
-  var BOOKING_URL = "https://www.optimantra.com/optimus/patient/patientaccess/prospects?pid=a2poUjdvMUpIY0I1S3ZSY2ZUaFRjZz09";
+  var BOOKING_URL = "https://www.optimantra.com/optimus/patient/patientaccess/prospects?pid=a2poUjdvMUpIY0I1S3ZSY2ZUaFRjZz09&utm_source=quiz&utm_medium=website&utm_campaign=energy_drain";
+  // Analytics events go to Google Tag Manager. They carry the step number and result band only, never answers or scores.
+  var QUIZ = "energy_drain";
+  function track(name, extra) {
+    var e = { event: name, quiz_name: QUIZ };
+    for (var k in (extra || {})) e[k] = extra[k];
+    (window.dataLayer = window.dataLayer || []).push(e);
+  }
 
   var FREQ = ["Never", "Sometimes", "Often", "Almost always"];
   function scored(id, text, when) { return { id: id, text: text, opts: FREQ, base: 0, when: when }; }
@@ -143,7 +155,7 @@
     show([
       el("h1", { text: "What's draining your energy?" }),
       el("p", { text: "20 quick questions, about 2 minutes. See what could be slowing you down and get a doctor-designed next step." }),
-      el("button", { class: "btn full", type: "button", text: "Start the quiz", onclick: function () { question(); } })
+      el("button", { class: "btn full", type: "button", text: "Start the quiz", onclick: function () { track("quiz_start"); question(); } })
     ]);
   }
 
@@ -158,6 +170,7 @@
   function question() {
     var list = visible();
     var q = list[step];
+    track("quiz_progress", { quiz_step: step + 1, quiz_steps_total: list.length });
     var bar = el("div", { class: "progress" }, [el("span", {})]);
     bar.firstChild.style.width = Math.round((step / list.length) * 100) + "%";
     var opts = el("div", { class: "opts" }, q.opts.map(function (label, i) {
@@ -215,37 +228,10 @@
     return p;
   }
 
-  function handoff() {
-    var r = result();
-    var children = [
-      el("h2", { text: "Your Energy Drain Score is ready. Where should we send your results and next steps?" })
-    ];
-    if (JOTFORM_URL) {
-      var origin = new URL(JOTFORM_URL).origin;
-      var frame = el("iframe", { title: "Where to send your results", referrerpolicy: "no-referrer", src: JOTFORM_URL + "?" + formParams(r).toString() });
-      children.push(frame);
-      window.addEventListener("message", function onSubmit(e) {
-        if (e.origin !== origin || !e.data || e.data.action !== "submission-completed") return;
-        window.removeEventListener("message", onSubmit);
-        results(r);
-      });
-    } else {
-      children.push(
-        el("div", { class: "holder" }, [
-          el("p", { text: "OVI's secure (HIPAA) contact form goes here." }),
-          el("p", { class: "muted", text: "It will ask for first name, email, mobile number and consent to receive texts." })
-        ]),
-        el("button", { type: "button", class: "btn full", text: "Preview the results page", onclick: function () { results(r); } }),
-        el("details", {}, [
-          el("summary", { text: "For reviewers: what the form would receive" }),
-          el("p", {}, [el("code", { text: formParams(r).toString() })])
-        ])
-      );
-    }
-    show(children);
-  }
+  function handoff() { results(result()); }
 
   function results(r) {
+    track("quiz_complete", { quiz_result: r.band.code });
     var recs = [el("div", { class: "rec" }, [el("strong", { text: "Your recommended next step" }), el("p", { text: r.route.text })])];
     var extras = [];
     if (r.flags.indexOf("mold") > -1) extras.push("Because you noted possible mold exposure, ask about the MycoToxin urine panel ($399).");
@@ -253,19 +239,62 @@
     if (r.flags.indexOf("no_bloodwork") > -1) extras.push("You haven't had recent bloodwork. The $99 Comprehensive Quest Hormone panel is a good place to start.");
     if (extras.length) recs.push(el("div", { class: "rec" }, extras.map(function (t) { return el("p", { text: t }); })));
 
+    var include = el("input", { type: "checkbox", id: "include-numbers" });
+    var share = el("div", { class: "share" }, [
+      el("p", {}, [include, el("label", { for: "include-numbers", text: " Include my score" })]),
+      el("button", { type: "button", class: "btn ghost full", text: "Share my result", onclick: function () { track("quiz_share_click"); shareCard(r, include.checked); } })
+    ]);
+
     show([
       el("p", { class: "muted", text: "Your Energy Drain Score (higher means more frequent symptoms)" }),
       el("div", { class: "score", text: r.score + " / 30" }),
       el("div", { class: "band", text: r.band.name }),
       el("h2", { text: r.band.msg })
     ].concat(recs, [
-      el("a", { class: "btn full", href: BOOKING_URL, target: "_blank", rel: "noopener noreferrer", text: "Book your consultation" }),
+      el("a", { class: "btn full cta", href: BOOKING_URL, target: "_blank", rel: "noopener noreferrer", text: "Talk to a doctor about your score", onclick: function () { track("quiz_cta_click", { quiz_result: r.band.code }); } }),
       el("p", { class: "muted", text: "CareCredit financing is available." }),
+      share,
       el("button", { type: "button", class: "link", text: "Start over", onclick: intro })
     ]));
   }
 
-  if (JOTFORM_URL) document.getElementById("review-banner").remove();
+  // Story-sized image (1080 x 1920). The score appears only when the person asks for it.
+  function shareCard(r, withNumbers) {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1920;
+    var g = canvas.getContext("2d");
+    g.fillStyle = "#051411"; g.fillRect(0, 0, 1080, 1920);
+    var logo = document.getElementById("logo");
+    try { g.drawImage(logo, 240, 260, 600, 215); } catch (e) { /* the card still works without the logo */ }
+    g.textAlign = "center";
+    g.fillStyle = "#ffffff";
+    g.font = "600 60px Poppins, sans-serif";
+    g.fillText("I took the OVI Energy Drain Quiz.", 540, 700);
+    g.fillText("What's your score?", 540, 785);
+    if (withNumbers) {
+      g.fillStyle = "#e6c381";
+      g.font = "700 240px Poppins, sans-serif";
+      g.fillText(r.score + " / 30", 540, 1150);
+      g.fillStyle = "#ffffff";
+      g.font = "500 44px Poppins, sans-serif";
+      g.fillText("Energy Drain Score", 540, 1240);
+    }
+    g.fillStyle = "#e6c381";
+    g.font = "500 40px Poppins, sans-serif";
+    g.fillText("oviwellness.com/performance-score", 540, 1640);
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      var file = new File([blob], "ovi-energy-drain-quiz.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).catch(function () { /* the person closed the share sheet */ });
+        return;
+      }
+      var link = el("a", { href: URL.createObjectURL(blob), download: "ovi-energy-drain-quiz.png" });
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }, "image/png");
+  }
   intro();
 })();
 </script>
