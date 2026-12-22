@@ -773,11 +773,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     // Intercept clicks to any #consultation button and open external booking link
     const BOOKING_URL =
       "https://www.optimantra.com/optimus/patient/patientaccess/prospects?pid=a2poUjdvMUpIY0I1S3ZSY2ZUaFRjZz09";
+    // GA4 cross-domain tracking only decorates real links, on mousedown. Give it a
+    // temporary one and read back the URL with its _gl parameter. The buttons keep
+    // href="#consultation" because the Tag Manager booking trigger matches on it.
+    function withAnalyticsLinker(url) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.hidden = true;
+      document.body.appendChild(link);
+      link.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      const decorated = link.href;
+      link.remove();
+      return decorated;
+    }
+
     document.addEventListener("click", function (e) {
       const targetLink = e.target.closest('a[href="#consultation"]');
       if (targetLink) {
         e.preventDefault();
-        window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
+        window.open(withAnalyticsLinker(BOOKING_URL), "_blank", "noopener,noreferrer");
       }
     });
 
