@@ -2,6 +2,11 @@
 // Injects shared structural components (navbar, footer, mobile CTA) into every page.
 // This eliminates duplicated HTML across all pages.
 
+// GA4 cross-domain linking to OptiMantra. The Tag Manager container doesn't carry
+// the Google tag's domain list, so set it here, before the container loads.
+window.dataLayer = window.dataLayer || [];
+(function () { window.dataLayer.push(arguments); })("set", "linker", { domains: ["oviwellness.com", "optimantra.com"] });
+
 // Google Tag Manager | Mack Media Group — loads site-wide; do not remove.
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
